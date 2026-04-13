@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risol Viral Mirolabox - Legendaris & Menggoda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * 
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn-header {
+            background: #25D366;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.9), rgba(160, 82, 45, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8f4f0" width="1200" height="600"/><circle fill="%23A0522D" opacity="0.1" cx="200" cy="150" r="100"/><circle fill="%238B4513" opacity="0.05" cx="900" cy="400" r="150"/><path fill="%23D2B48C" opacity="0.1" d="M0 500 Q300 450 600 500 T1200 500 V600 H0 Z"/></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            animation: bounce 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 0;
+            background: #f8f4f0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(139, 69, 19, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #f0e6d9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8B4513, #A0522D, #CD853F);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(139, 69, 19, 0.2);
+        }
+
+        .product-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #A0522D, #CD853F);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #A0522D;
+            margin-bottom: 1rem;
+        }
+
+        .product-desc {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .product-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #25D366;
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                Mirolabox
+            </div>
+            <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Viral%20Mirolabox!" 
+               class="whatsapp-btn-header" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Pesan Sekarang
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Risol Viral Mirolabox</h1>
+            <p>Risol isi melimpah dengan rasa yang bikin nagih! Legendaris sejak pertama kali dicicipi. Segera pesan sebelum kehabisan!</p>
+            <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Viral%20Mirolabox!" 
+               class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Pesan via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Pilih Varian Favoritmu</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3 class="product-name">Risol Ayam Suwir</h3>
+                    <div class="product-price">Rp 5.000</div>
+                    <p class="product-desc">Ayam suwir pedas manis dengan keju leleh, kulit crispy renyah!</p>
+                    <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Ayam%20Suwir" 
+                       class="product-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Pesan
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <h3 class="product-name">Risol Keju Mozarella</h3>
+                    <div class="product-price">Rp 6.000</div>
+                    <p class="product-desc">Keju mozarella melimpah ruah, lumer saat digigit!</p>
+                    <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Keju%20Mozarella" 
+                       class="product-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Pesan
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-pepper-hot"></i>
+                    </div>
+                    <h3 class="product-name">Risol Pedas Balado</h3>
+                    <div class="product-price">Rp 5.500</div>
+                    <p class="product-desc">Cumi dan ayam dengan sambal balado super pedas!</p>
+                    <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Pedas%20Balado" 
+                       class="product-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Pesan
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-corn"></i>
+                    </div>
+                    <h3 class="product-name">Risol Jagung Keju</h3>
+                    <div class="product-price">Rp 5.500</div>
+                    <p class="product-desc">Jagung manis premium dengan keju cheddar lezat!</p>
+                    <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Jagung%20Keju" 
+                       class="product-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Pesan
+                    </a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3 class="product-name">Risol Tuna Mayones</h3>
+                    <div class="product-price">Rp 6.500</div>
+                    <p class="product-desc">Tuna asli dengan mayones creamy, topping wijen!</p>
+                    <a href="https://wa.me/085718934979?text=Saya%20mau%20pesan%20Risol%20Tuna%20Mayones" 
+                       class="product-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Pesan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Kenapa Pilih Mirolabox?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Gratis Ongkir</h3>
+                    <p>Minimal pembelian Rp 50.000 di area Jabodetabek</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Siap Saji</h3>
+                    <p>Siap dimakan dalam 30 menit setelah dipesan</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Rating 4.9</h3>
+                    <p>5000+ pelanggan puas dengan risol kami</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p>&copy; 2024 Mirolabox. Risol Viral Paling Legendaris. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/085718934979?text=Halo%20Mirolabox!%20Saya%20mau%20pesan%20risol%20viral%20😍" 
+       class="floating-whatsapp" target="_blank" title="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth scroll untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this
